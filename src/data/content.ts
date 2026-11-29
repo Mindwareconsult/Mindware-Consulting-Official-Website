@@ -248,6 +248,30 @@ export const PORTFOLIO = [
         result: "Engineered an elite, SEO-optimized engineering showcase featuring interactive project portfolios, BOQ consultation funnels, and top-tier local rankings for high-intent engineering and construction queries in southeastern Nigeria.",
         link: "https://www.solugansconstruction.com.ng/",
         projectMetrics: { growth: 88, duration: 4 }
+    },
+    {
+        id: "spes-engineering",
+        title: "Architecture, Engineering & Construction Corporate Platform",
+        client: "SPES — Swiftpace Engineering Solutions Limited",
+        industry: "Construction & Engineering",
+        service: "Website Design & SEO",
+        image: "/assets/SPES Engineering Excellence Showcase.jpg",
+        challenge: "Needed a structured corporate digital platform to present multidisciplinary architectural design and planning, civil engineering, construction, and project management services alongside project galleries and direct client enquiry pathways.",
+        result: "Built a responsive multi-device corporate website at spes.com.ng organizing architectural, engineering, construction, and consultancy services with clear navigation, project showcases, FAQs, and direct contact funnels.",
+        link: "https://spes.com.ng/",
+        projectMetrics: { growth: 85, duration: 4 }
+    },
+    {
+        id: "princeway-electrical",
+        title: "Electrical Engineering, Construction & Borehole Platform",
+        client: "Princeway Electrical Construction Co. Ltd",
+        industry: "Construction & Engineering",
+        service: "Website Design & SEO",
+        image: "/assets/Princeway Electrical Construction Showcase.jpg",
+        challenge: "Required an authoritative corporate web presence to communicate multidisciplinary capabilities across electrical engineering, building construction, and borehole drilling while giving prospective clients clear project visuals and quote pathways.",
+        result: "Designed and engineered a responsive multi-device corporate website at princewayelectricalconstruction.com.ng highlighting electrical engineering, building construction, and borehole drilling services with project galleries, partner visibility, and direct quote/contact workflows.",
+        link: "https://www.princewayelectricalconstruction.com.ng/",
+        projectMetrics: { growth: 85, duration: 4 }
     }
 ];
 

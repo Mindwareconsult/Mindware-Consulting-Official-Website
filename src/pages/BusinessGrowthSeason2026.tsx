@@ -12,6 +12,7 @@ import {
   FileCheck2,
   Globe,
   Mail,
+  MapPin,
   MessageSquare,
   Phone,
   Search,
@@ -30,6 +31,7 @@ import {
   CAMPAIGN_PORTFOLIO_ENTRIES,
   READINESS_PAIN_POINTS,
   SCOPE_TRANSPARENCY_NOTE,
+  SEO_EVIDENCE_EXAMPLES,
   SEO_VISIBILITY_FOUNDATIONS,
   WHY_MINDWARE_PILLARS,
   buildCampaignWhatsAppHref,
@@ -781,16 +783,20 @@ export function BusinessGrowthSeason2026() {
                   <div>
                     {project.image ? (
                       <div
-                        className={`bg-slate-900 overflow-hidden border-b border-slate-200 ${
-                          isJuptreeDual ? "aspect-[16/9]" : "aspect-[4/3]"
+                        className={`overflow-hidden border-b border-slate-200 flex items-center justify-center ${
+                          isJuptreeDual
+                            ? "aspect-[16/9] bg-slate-900"
+                            : "aspect-square bg-slate-100"
                         }`}
                       >
                         <img
                           src={project.image}
-                          alt={`${project.client} digital platform preview`}
+                          alt={`${project.client} responsive website showcase`}
                           loading="lazy"
                           decoding="async"
-                          className="w-full h-full object-cover"
+                          className={`w-full h-full ${
+                            isJuptreeDual ? "object-cover" : "object-contain"
+                          }`}
                         />
                       </div>
                     ) : (
@@ -950,6 +956,85 @@ export function BusinessGrowthSeason2026() {
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* Search Visibility Case Examples (Local vs Organic) */}
+          <div className="mt-12 pt-10 border-t border-white/10">
+            <div className="max-w-3xl mb-7 space-y-2">
+              <div className="text-xs font-mono uppercase tracking-[0.2em] text-emerald-400 font-semibold">
+                Search Visibility Examples
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-display font-bold tracking-tight text-white">
+                Google Local Search &amp; Google Organic Search
+              </h3>
+              <p className="text-sm sm:text-base text-slate-300 font-light leading-relaxed">
+                Separate examples illustrating local Google Business Profile visibility and organic website search visibility.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {SEO_EVIDENCE_EXAMPLES.map((example) => {
+                const isLocal = example.evidenceType === "Google Local Search";
+                return (
+                  <figure
+                    key={example.id}
+                    className="rounded-2xl border border-white/10 bg-[#08132B] p-5 sm:p-6 flex flex-col justify-between gap-4"
+                  >
+                    <div className="space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold uppercase tracking-wider border ${
+                            isLocal
+                              ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/30"
+                              : "bg-sky-500/10 text-sky-300 border-sky-500/30"
+                          }`}
+                        >
+                          {isLocal ? (
+                            <MapPin className="w-3.5 h-3.5 shrink-0" />
+                          ) : (
+                            <Globe className="w-3.5 h-3.5 shrink-0" />
+                          )}
+                          <span>{example.evidenceType}</span>
+                        </span>
+                        <span className="text-[11px] font-mono text-slate-400">
+                          {example.evidenceChannelLabel}
+                        </span>
+                      </div>
+
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                        <h4 className="text-lg sm:text-xl font-display font-bold text-white">
+                          {example.client}
+                        </h4>
+                        <span className="text-xs font-mono text-slate-400">
+                          {example.highlightedTarget}
+                        </span>
+                      </div>
+
+                      <div className="text-xs text-slate-300 bg-white/[0.04] border border-white/10 rounded-lg px-3 py-2 font-mono">
+                        <span className="text-slate-400">Search query: </span>
+                        <span className="text-white">&ldquo;{example.searchQuery}&rdquo;</span>
+                      </div>
+
+                      <div className="rounded-xl overflow-hidden border border-white/15 bg-white shadow-lg">
+                        <img
+                          src={example.screenshot}
+                          alt={example.alt}
+                          width={example.width}
+                          height={example.height}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-auto block"
+                        />
+                      </div>
+                    </div>
+
+                    <figcaption className="text-sm text-slate-200 leading-relaxed pt-1 border-t border-white/10">
+                      {example.caption}
+                    </figcaption>
+                  </figure>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

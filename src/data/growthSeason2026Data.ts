@@ -38,6 +38,20 @@ export interface SeoVisibilityFoundation {
   description: string;
 }
 
+export interface SeoEvidenceExample {
+  id: string;
+  evidenceType: "Google Local Search" | "Google Organic Search";
+  evidenceChannelLabel: string;
+  client: string;
+  searchQuery: string;
+  highlightedTarget: string;
+  screenshot: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+}
+
 export interface CampaignFaqItem {
   id: string;
   question: string;
@@ -307,21 +321,23 @@ export const CAMPAIGN_PORTFOLIO_ENTRIES: CampaignPortfolioEntry[] = [
   },
   {
     id: "spes-platform",
-    client: "SPES",
-    sector: "Corporate & Commercial Services",
-    serviceDelivered: "Corporate Web Platform",
+    client: "SPES — Swiftpace Engineering Solutions Limited",
+    sector: "Architecture, Civil Engineering & Construction",
+    serviceDelivered: "Website Design & SEO",
     liveUrl: "https://spes.com.ng/",
+    image: "/assets/SPES Engineering Excellence Showcase.jpg",
     summary:
-      "Structured corporate website built for clear service presentation, mobile responsiveness, and direct customer contact at spes.com.ng.",
+      "Responsive corporate platform built for SPES (Swiftpace Engineering Solutions Limited) presenting architectural design and planning, civil engineering solutions, construction services, project management, and project galleries with direct enquiry pathways at spes.com.ng.",
   },
   {
     id: "princeway-electrical",
-    client: "Princeway Electrical Construction",
-    sector: "Electrical Engineering & Construction",
-    serviceDelivered: "Corporate Web Platform",
+    client: "Princeway Electrical Construction Co. Ltd",
+    sector: "Electrical Engineering, Building Construction & Borehole Drilling",
+    serviceDelivered: "Website Design & SEO",
     liveUrl: "https://www.princewayelectricalconstruction.com.ng/",
+    image: "/assets/Princeway Electrical Construction Showcase.jpg",
     summary:
-      "Dedicated digital presence highlighting electrical construction capabilities, technical trust, and client enquiry pathways at princewayelectricalconstruction.com.ng.",
+      "Multi-device corporate platform built for Princeway Electrical Construction Co. Ltd highlighting electrical engineering, building construction, and borehole drilling services alongside project galleries, partner visibility, and direct quote workflows at princewayelectricalconstruction.com.ng.",
   },
 ];
 
@@ -353,6 +369,39 @@ export const SEO_VISIBILITY_FOUNDATIONS: SeoVisibilityFoundation[] = [
     title: "Direct WhatsApp & Brief Capture",
     description:
       "Dedicated service pathways designed so prospects finding your business on Google can call, message on WhatsApp, or submit a brief.",
+  },
+];
+
+export const SEO_EVIDENCE_EXAMPLES: SeoEvidenceExample[] = [
+  {
+    id: "solugans-google-local-search",
+    evidenceType: "Google Local Search",
+    evidenceChannelLabel: "Google Business Profile / Google Maps",
+    client: "Solugans and Associates",
+    searchQuery: "construction companies in awka anambra state",
+    highlightedTarget: "Google Business Profile listing",
+    screenshot:
+      "/assets/SOLUGANS AND ASSOCIATES GOOGLE BUSINESS PROFILE SEO 1st page ranking.jpg",
+    width: 1259,
+    height: 592,
+    alt: "Google local search and Google Business Profile results for construction companies in Awka, Anambra State showing Solugans and Associates",
+    caption:
+      "Visible on the first page of Google local search results for construction companies in Awka, Anambra State.",
+  },
+  {
+    id: "temamost-google-organic-search",
+    evidenceType: "Google Organic Search",
+    evidenceChannelLabel: "Organic Website Search Results",
+    client: "Temamost Nigeria Ltd",
+    searchQuery: "construction companies in port harcourt",
+    highlightedTarget: "temamost.com",
+    screenshot:
+      "/assets/TEMAMOST NIG LTD GOOGLE BUSINESS PROFILE SEO 1st page ranking.png",
+    width: 1284,
+    height: 597,
+    alt: "Google organic search results for construction companies in Port Harcourt highlighting temamost.com for Temamost Nigeria Ltd",
+    caption:
+      "Temamost Nigeria Ltd's website appears on the first page of Google organic search results for construction companies in Port Harcourt.",
   },
 ];
 
