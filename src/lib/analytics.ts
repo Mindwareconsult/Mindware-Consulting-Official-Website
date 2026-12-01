@@ -105,15 +105,29 @@ export function initExternalAnalytics(): void {
   window.dataLayer = window.dataLayer || [];
 
   if (readiness.gtmConfigured) {
-    window.dataLayer.push({
-      "gtm.start": Date.now(),
-      event: "gtm.js",
+    const encodedGtmId = encodeURIComponent(GTM_ID);
+    const gtmPathToken = `googletagmanager.com/gtm.js?id=${encodedGtmId}`;
+    const alreadyLoaded = Array.from(
+      document.querySelectorAll<HTMLScriptElement>("script[src]")
+    ).some((scriptEl) => {
+      const src = scriptEl.getAttribute("src") || "";
+      return (
+        src.includes(gtmPathToken) &&
+        (src.endsWith(gtmPathToken) || src.includes(`${gtmPathToken}&`))
+      );
     });
-    const gtmScript = document.createElement("script");
-    gtmScript.async = true;
-    gtmScript.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(GTM_ID)}`;
-    gtmScript.dataset.mwAnalytics = "gtm";
-    document.head.appendChild(gtmScript);
+
+    if (!alreadyLoaded) {
+      window.dataLayer.push({
+        "gtm.start": Date.now(),
+        event: "gtm.js",
+      });
+      const gtmScript = document.createElement("script");
+      gtmScript.async = true;
+      gtmScript.src = `https://www.googletagmanager.com/gtm.js?id=${encodedGtmId}`;
+      gtmScript.dataset.mwAnalytics = "gtm";
+      document.head.appendChild(gtmScript);
+    }
   }
 
   if (readiness.ga4Configured) {
