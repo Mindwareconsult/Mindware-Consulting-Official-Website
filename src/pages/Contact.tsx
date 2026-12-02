@@ -38,6 +38,7 @@ import { GROWTH_SEASON_TRACKS } from "../data/campaignData";
 import {
   getStoredUtmParams,
   trackEmailClick,
+  trackEnquirySuccess,
   trackFormSubmit,
   trackPhoneClick,
   trackWhatsAppClick,
@@ -262,6 +263,14 @@ export function Contact() {
       trackFormSubmit(enquiryCategory, "success", {
         reference_id: data.referenceId || "",
         industry_sector: industrySector,
+      });
+      trackEnquirySuccess({
+        referenceId: data.referenceId,
+        enquiryCategory,
+        enquirySource: campaignTrack ? "campaign-referral-contact" : "contact-page",
+        extra: {
+          ...(campaignTrack ? { campaign_track: campaignTrack } : {}),
+        },
       });
     } catch (err: any) {
       setIsSuccess(false);

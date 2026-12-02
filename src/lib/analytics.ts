@@ -52,8 +52,11 @@ const FORBIDDEN_PII_KEYS = new Set([
   "token",
 ]);
 
+const GENUINE_ENQUIRY_REF_REGEX = /^MW-ENQ-[A-Z0-9-]+$/i;
+
 let analyticsInitialized = false;
 let lastTrackedPath: string | null = null;
+const emittedEnquirySuccessIds = new Set<string>();
 
 export function getTrackingReadiness(): TrackingReadiness {
   const ga4Configured = isValidGa4(GA4_ID);
@@ -337,6 +340,57 @@ export function trackFormSubmit(
     category,
     ...extra,
   });
+}
+
+export interface TrackEnquirySuccessParams {
+  referenceId: unknown;
+  enquiryCategory: CanonicalEnquiryCategory | string;
+  enquirySource: string;
+  extra?: Record<string, string | number | boolean | undefined>;
+}
+
+/**
+ * Pushes a single non-PII `mw_enquiry_success` custom event to `window.dataLayer`
+ * strictly for genuine backend-persisted enquiries (`MW-ENQ-...`), deduplicated
+ * by reference ID. Independent of `window.fbq()` so GTM handles Meta Pixel Lead.
+ */
+export function trackEnquirySuccess({
+  referenceId,
+  enquiryCategory,
+  enquirySource,
+  extra = {},
+}: TrackEnquirySuccessParams): boolean {
+  if (typeof window === "undefined") return false;
+  if (typeof referenceId !== "string") return false;
+
+  const normalizedRef = referenceId.trim().toUpperCase();
+  if (!GENUINE_ENQUIRY_REF_REGEX.test(normalizedRef)) {
+    return false;
+  }
+
+  if (emittedEnquirySuccessIds.has(normalizedRef)) {
+    return false;
+  }
+  emittedEnquirySuccessIds.add(normalizedRef);
+
+  const utms = getStoredUtmParams();
+  const cleanParams = sanitizeAnalyticsParams({
+    ...extra,
+    ...utms,
+    enquiry_category: enquiryCategory,
+    enquiry_source: enquirySource,
+    reference_id: normalizedRef,
+    page_path: window.location.pathname,
+    timestamp: new Date().toISOString(),
+  });
+
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: "mw_enquiry_success",
+    ...cleanParams,
+  });
+
+  return true;
 }
 
 export function trackWhatsAppClick(location: string, topic?: string): void {

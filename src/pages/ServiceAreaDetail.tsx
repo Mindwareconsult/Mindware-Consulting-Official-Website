@@ -32,6 +32,7 @@ import { FadeInSection } from "../components/FadeInSection";
 import { cn, EASE } from "../lib/utils";
 import {
   getStoredUtmParams,
+  trackEnquirySuccess,
   trackFormSubmit,
   trackWhatsAppClick,
   trackPhoneClick
@@ -165,6 +166,7 @@ export function ServiceAreaDetail() {
 
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (formSubmitting) return;
     setFormError(null);
     setFormSubmitting(true);
 
@@ -204,6 +206,14 @@ export function ServiceAreaDetail() {
       setFormSubmitted(true);
       trackFormSubmit(enquiryCategory, "success", {
         state_territory: stateData.slug,
+      });
+      trackEnquirySuccess({
+        referenceId: data.referenceId,
+        enquiryCategory,
+        enquirySource: `service-area-${stateData.slug}`,
+        extra: {
+          state_territory: stateData.slug,
+        },
       });
     } catch (err: any) {
       setFormSubmitted(false);

@@ -36,6 +36,7 @@ import { FadeInSection } from "../components/FadeInSection";
 import { cn } from "../lib/utils";
 import {
   getStoredUtmParams,
+  trackEnquirySuccess,
   trackFormSubmit,
   trackIndustryConversion,
   trackPhoneClick,
@@ -197,6 +198,14 @@ export function IndustryDetail() {
         reference_id: data.referenceId || "",
       });
       trackIndustryConversion(industryData.slug, "form_submit_success");
+      trackEnquirySuccess({
+        referenceId: data.referenceId,
+        enquiryCategory: category,
+        enquirySource: `industry-${industryData.slug}`,
+        extra: {
+          industry_slug: industryData.slug,
+        },
+      });
     } catch (err: any) {
       setFormSubmitted(false);
       setFormError(err?.message || "Unable to submit your enquiry right now. Please call +234 812 508 2354.");

@@ -47,6 +47,7 @@ import {
   getStoredUtmParams,
   trackCampaignConversion,
   trackEmailClick,
+  trackEnquirySuccess,
   trackFormStart,
   trackFormSubmit,
   trackPhoneClick,
@@ -284,6 +285,14 @@ export function BusinessGrowthSeason2026() {
         reference_id: data.referenceId,
       });
       trackCampaignConversion(preferredPackageId, "submit_success");
+      trackEnquirySuccess({
+        referenceId: data.referenceId,
+        enquiryCategory: "campaign-growth-season",
+        enquirySource: CAMPAIGN_2026_CONSTANTS.campaignCode,
+        extra: {
+          track_id: preferredPackageId,
+        },
+      });
 
       setEmailError(null);
       setFullName("");
