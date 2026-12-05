@@ -386,7 +386,8 @@ export function CaseStudies() {
                       <div className="relative aspect-[16/10] bg-[#02040a] overflow-hidden flex items-center justify-center p-3 sm:p-5 border-b border-white/5">
                         <img
                           src={study.image}
-                          alt={`${study.title} for ${study.client}`}
+                          alt={study.imageTitle || `${study.title} for ${study.client}`}
+                          title={study.imageTitle}
                           loading="lazy"
                           decoding="async"
                           className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"

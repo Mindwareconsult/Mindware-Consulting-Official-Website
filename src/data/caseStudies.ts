@@ -19,6 +19,7 @@ export interface CaseStudyDetail {
   industry: string;
   service: string;
   image: string;
+  imageTitle?: string;
   link?: string;
   tagline: string;
   executiveSummary: string;
@@ -32,6 +33,10 @@ export interface CaseStudyDetail {
   result: string;
   metrics: CaseStudyMetric[];
   projectDuration: string;
+  beforeAfterPoints?: {
+    before: string[];
+    after: string[];
+  };
   testimonial?: {
     quote: string;
     author: string;
@@ -863,6 +868,87 @@ export const BESPOKE_CASE_STUDIES: Record<string, Partial<CaseStudyDetail>> = {
       { label: "Delivery Timeline", value: "4 Weeks", subtext: "Audit to live deployment" }
     ],
     projectDuration: "4 Weeks"
+  },
+  "epifanio-global": {
+    imageTitle: "Epifanio Global Services Limited Website Transformation: Building a Better Tomorrow",
+    tagline: "Website Transformation/Upgrade: Positioning Epifanio Global Services Limited Around Specialist Roofing & Waterproofing",
+    executiveSummary:
+      "Epifanio Global Services Limited, a roofing, waterproofing, and construction services specialist operating in Lagos, Nigeria, partnered with Mindware Consulting Ltd for a Website Transformation/Upgrade at epifanioglobalservices.com.ng. Moving beyond broad multi-service messaging, the redesigned digital platform aligns with the company's incorporated identity and positions Epifanio clearly as a specialist in roof waterproofing, bituminous membranes, and flat-roof protection.",
+    challenge:
+      "Before the transformation, the website communicated broad multi-service offerings rather than foregrounding Epifanio's core specialization in roofing and waterproofing. The company needed a cohesive corporate platform aligned with its incorporated brand identity, clearer presentation of specialist waterproofing solutions, improved navigation across desktop and mobile devices, and stronger enquiry pathways.",
+    challengeDetails: [
+      "Broad multi-service messaging obscured specialist authority in roof waterproofing and bituminous membrane systems",
+      "Earlier corporate identity on the website required alignment with the updated incorporated business identity",
+      "Technical capabilities—including bituminous membranes, torch-applied systems, flat-roof protection, and leak remediation—needed structured, accessible service presentation",
+      "Navigation and customer enquiry journeys needed clearer Request a Free Quote and Explore Our Services calls to action across desktop and mobile"
+    ],
+    objectives: [
+      "Align the corporate website visually and structurally with Epifanio Global Services Limited's updated brand identity",
+      "Establish clear specialist-led positioning centered on the headline 'YOUR TRUSTED PARTNER IN ROOF WATERPROOFING.' and 'BUILDING A DRY AND DURABLE FUTURE.'",
+      "Organize roofing and waterproofing services, project records, and technical details for clear executive and property-owner review",
+      "Embed responsive cross-device UX, conversion-focused quote CTAs, and clean structural foundations for ongoing SEO readiness"
+    ],
+    solution:
+      "Mindware Consulting Ltd delivered an end-to-end Website Design & Development transformation—rebuilding information architecture, corporate identity alignment, service presentation, responsive desktop/mobile UX, and conversion pathways on the official production domain within 4 Weeks.",
+    strategySteps: [
+      {
+        title: "Corporate Branding & Identity Alignment",
+        description:
+          "Unified the corporate header, typography, and visual presentation around Epifanio Global Services Limited's incorporated identity to project immediate specialist credibility."
+      },
+      {
+        title: "Specialist Roofing & Waterproofing Positioning",
+        description:
+          "Centered homepage messaging and core capability highlights on roof waterproofing, bituminous membranes, flat-roof protection, leak detection, and surface preparation."
+      },
+      {
+        title: "Information Architecture & Responsive UX",
+        description:
+          "Restructured navigation across Home, About Us, Services, Projects, Gallery, Our Process, Blog, and Contact with responsive layouts calibrated for desktop and mobile viewing."
+      },
+      {
+        title: "Conversion Pathways & SEO Foundations",
+        description:
+          "Integrated prominent Request a Free Quote, Explore Our Services, and direct WhatsApp enquiry actions alongside semantic content structure ready for ongoing SEO and digital growth."
+      }
+    ],
+    keyDeliverables: [
+      "Website Transformation/Upgrade (Design & Development)",
+      "Corporate Branding & Identity Alignment",
+      "Restructured Information Architecture & UI/UX",
+      "Specialist Roofing & Waterproofing Service Presentation",
+      "Responsive Desktop & Mobile Experience",
+      "Conversion CTAs (Request a Free Quote & Explore Our Services)",
+      "SEO Readiness & Digital Growth Foundations"
+    ],
+    technologies: [
+      "Responsive Web Architecture",
+      "Mobile-First UI/UX",
+      "Semantic HTML5",
+      "Conversion CTA Architecture",
+      "SEO-Ready Content Structure"
+    ],
+    result:
+      "Delivered a complete Website Transformation/Upgrade on epifanioglobalservices.com.ng within 4 Weeks, equipping Epifanio Global Services Limited with aligned corporate identity, specialist roofing and waterproofing positioning, clearer service and project presentation, responsive multi-device usability, prominent quote pathways, and clean foundations for ongoing search visibility.",
+    metrics: [
+      { label: "Transformation Scope", value: "Full Redesign", subtext: "Identity, UX & content structure" },
+      { label: "Core Positioning", value: "Roof Waterproofing", subtext: "Bituminous & flat-roof focus" },
+      { label: "Conversion Funnels", value: "Quote + Services", subtext: "Clear enquiry & service CTAs" },
+      { label: "Growth Readiness", value: "SEO Ready", subtext: "Responsive UI & semantic structure" }
+    ],
+    projectDuration: "4 Weeks",
+    beforeAfterPoints: {
+      before: [
+        "Broad multi-service messaging with less prominent specialist positioning",
+        "Earlier brand identity requiring alignment with the incorporated company profile",
+        "Opportunity to organize specialist roofing services and enquiry actions more clearly"
+      ],
+      after: [
+        "Updated corporate branding aligned around specialist roof waterproofing positioning",
+        "Clearer service presentation for bituminous membranes, flat-roof protection, and projects",
+        "Responsive desktop and mobile layout with prominent Request a Free Quote and Explore Our Services CTAs"
+      ]
+    }
   }
 };
 
@@ -950,6 +1036,7 @@ export function getCaseStudyById(id: string): CaseStudyDetail | null {
     industry: bespoke.industry || portfolioItem.industry,
     service: bespoke.service || portfolioItem.service,
     image: portfolioItem.image,
+    imageTitle: bespoke.imageTitle || portfolioItem.imageTitle,
     link: portfolioItem.link || bespoke.link,
     challenge: bespoke.challenge || portfolioItem.challenge,
     challengeDetails: bespoke.challengeDetails || defaults.challengeDetails,
@@ -962,6 +1049,7 @@ export function getCaseStudyById(id: string): CaseStudyDetail | null {
     projectDuration: bespoke.projectDuration || defaults.projectDuration,
     tagline: bespoke.tagline || defaults.tagline,
     executiveSummary: bespoke.executiveSummary || defaults.executiveSummary,
+    beforeAfterPoints: bespoke.beforeAfterPoints,
     testimonial: bespoke.testimonial
   };
 }

@@ -68,7 +68,24 @@ export const SERVICES = [
     }
 ];
 
-export const PORTFOLIO = [
+export interface PortfolioProject {
+    id: string;
+    title: string;
+    client: string;
+    industry: string;
+    service: string;
+    image: string;
+    imageTitle?: string;
+    challenge: string;
+    result: string;
+    link?: string;
+    projectMetrics?: {
+        duration: number;
+        growth?: number;
+    };
+}
+
+export const PORTFOLIO: PortfolioProject[] = [
     {
         id: "temamost-construction",
         title: "Civil Engineering & Construction Website Upgrade",
@@ -272,6 +289,19 @@ export const PORTFOLIO = [
         result: "Designed and engineered a responsive multi-device corporate website at princewayelectricalconstruction.com.ng highlighting electrical engineering, building construction, and borehole drilling services with project galleries, partner visibility, and direct quote/contact workflows.",
         link: "https://www.princewayelectricalconstruction.com.ng/",
         projectMetrics: { growth: 85, duration: 4 }
+    },
+    {
+        id: "epifanio-global",
+        title: "Roofing & Waterproofing Website Transformation",
+        client: "Epifanio Global Services Limited",
+        industry: "Construction & Engineering",
+        service: "Website Transformation/Upgrade",
+        image: "/assets/Epifanio Global Services Limited Website Transformation_ Building a Better Tomorrow-compressed.jpg",
+        imageTitle: "Epifanio Global Services Limited Website Transformation: Building a Better Tomorrow",
+        challenge: "Needed to align their corporate web presence with their updated incorporated identity, transition from broad multi-service messaging to specialist roofing and waterproofing positioning, and improve service clarity and enquiry pathways.",
+        result: "Delivered a responsive corporate website transformation anchored on specialist roof waterproofing positioning, structured service presentation covering bituminous membranes and flat-roof protection, intuitive navigation, prominent quote and service calls to action, and strong SEO readiness foundations.",
+        link: "https://epifanioglobalservices.com.ng/",
+        projectMetrics: { duration: 4 }
     }
 ];
 

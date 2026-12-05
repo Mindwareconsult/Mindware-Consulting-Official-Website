@@ -106,13 +106,17 @@ export function CaseStudyDetail() {
     );
   }
 
+  const absoluteImageUrl = study.image.startsWith("http")
+    ? study.image
+    : `https://mindwareconsult.com.ng${study.image}`;
+
   // Schema.org Article / TechArticle JSON-LD
   const schemaData = {
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": `${study.title} - ${study.client} Case Study`,
     "description": study.executiveSummary || study.challenge,
-    "image": study.image,
+    "image": absoluteImageUrl,
     "author": {
       "@type": "Organization",
       "name": "Mindware Consulting Ltd",
@@ -138,6 +142,10 @@ export function CaseStudyDetail() {
       <SEO
         title={`${study.title} Case Study | ${study.client} | Mindware Consulting`}
         description={study.executiveSummary || study.challenge}
+        canonicalPath={`/portfolio/case-studies/${study.id}`}
+        ogType="article"
+        ogImage={study.image}
+        ogImageAlt={study.imageTitle || `${study.title} — ${study.client}`}
       />
       <script
         type="application/ld+json"
@@ -319,7 +327,8 @@ export function CaseStudyDetail() {
                 <div className="w-full max-w-4xl aspect-[16/10] overflow-hidden rounded-xl sm:rounded-2xl border border-white/10 bg-black/60 shadow-2xl flex items-center justify-center group relative">
                   <img
                     src={study.image}
-                    alt={`${study.title} desktop view`}
+                    alt={study.imageTitle || `${study.title} desktop view`}
+                    title={study.imageTitle}
                     className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.02]"
                     loading="lazy"
                   />
@@ -345,7 +354,8 @@ export function CaseStudyDetail() {
                   <div className="flex-1 rounded-[2rem] overflow-hidden bg-black/90 border border-white/5 flex items-center justify-center p-2 relative">
                     <img
                       src={study.image}
-                      alt={`${study.title} mobile view`}
+                      alt={study.imageTitle ? `${study.imageTitle} (Mobile View)` : `${study.title} mobile view`}
+                      title={study.imageTitle}
                       className="w-full h-full object-contain"
                       loading="lazy"
                     />
@@ -384,10 +394,10 @@ export function CaseStudyDetail() {
           <div className="flex items-center justify-between mb-6 pb-2 border-b border-white/5">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-mw-orange">
               <BarChart3 className="w-4 h-4" />
-              <span>Delivered Outcomes &amp; Scope Summary</span>
+              <span>Delivered Scope &amp; Transformation Summary</span>
             </div>
             <div className="text-[11px] text-white/40 hidden sm:block">
-              Documented deliverables and verified client outcomes
+              Documented deliverables, project scope, and implementation highlights
             </div>
           </div>
 
@@ -480,7 +490,7 @@ export function CaseStudyDetail() {
               }`}
             >
               <Award className="w-3.5 h-3.5" />
-              <span>03. Business Outcomes & Impact</span>
+              <span>03. Delivery Summary &amp; Impact</span>
             </button>
           </div>
         </div>
@@ -575,36 +585,32 @@ export function CaseStudyDetail() {
                     <div className="p-4 rounded-xl bg-red-950/20 border border-red-500/20">
                       <div className="text-[11px] font-mono uppercase text-red-400 font-bold mb-2">Previous Limitations</div>
                       <ul className="space-y-2 text-xs text-white/70">
-                        <li className="flex items-start gap-2">
-                          <span className="text-red-400 font-bold">✕</span>
-                          <span>Weak search engine discoverability</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <span className="text-red-400 font-bold">✕</span>
-                          <span>High friction lead intake &amp; quote forms</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <span className="text-red-400 font-bold">✕</span>
-                          <span>Legacy desktop-centric layout &amp; slower browsing</span>
-                        </li>
+                        {(study.beforeAfterPoints?.before || [
+                          "Weak search engine discoverability",
+                          "High friction lead intake & quote forms",
+                          "Legacy desktop-centric layout & slower browsing"
+                        ]).map((point, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <span className="text-red-400 font-bold">✕</span>
+                            <span>{point}</span>
+                          </li>
+                        ))}
                       </ul>
                     </div>
 
                     <div className="p-4 rounded-xl bg-emerald-950/20 border border-emerald-500/20">
                       <div className="text-[11px] font-mono uppercase text-emerald-400 font-bold mb-2">Mindware Solution</div>
                       <ul className="space-y-2 text-xs text-white/90">
-                        <li className="flex items-start gap-2">
-                          <span className="text-emerald-400 font-bold">✓</span>
-                          <span>Structured Schema.org metadata and localized search foundations</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <span className="text-emerald-400 font-bold">✓</span>
-                          <span>Interactive request funnels with direct WhatsApp routing</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <span className="text-emerald-400 font-bold">✓</span>
-                          <span>Responsive multi-device UI engineered for smooth loading</span>
-                        </li>
+                        {(study.beforeAfterPoints?.after || [
+                          "Structured Schema.org metadata and localized search foundations",
+                          "Interactive request funnels with direct WhatsApp routing",
+                          "Responsive multi-device UI engineered for smooth loading"
+                        ]).map((point, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <span className="text-emerald-400 font-bold">✓</span>
+                            <span>{point}</span>
+                          </li>
+                        ))}
                       </ul>
                     </div>
                   </div>
@@ -695,7 +701,7 @@ export function CaseStudyDetail() {
 
                 <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5 text-xs text-white/60 leading-relaxed">
                   <strong className="text-white block mb-1">Architectural Standards</strong>
-                  Zero bloated plugins, clean TypeScript typing, Tailwind CSS modular tokens, and semantic HTML5 ensuring enterprise grade reliability.
+                  Structured UI hierarchy, clean responsive layouts, and semantic HTML5 foundations ensuring dependable cross-device reliability.
                 </div>
               </div>
             </div>
@@ -703,16 +709,16 @@ export function CaseStudyDetail() {
         </FadeInSection>
       )}
 
-      {/* Tab Content 3: Business Outcomes & Impact */}
+      {/* Tab Content 3: Delivery Summary & Impact */}
       {activeTab === "results" && (
         <FadeInSection className="py-12 sm:py-16 md:py-24">
           <div className="container mx-auto px-4 sm:px-6 md:px-12">
             <div className="max-w-4xl mx-auto">
               <div className="text-xs font-bold uppercase tracking-widest text-mw-orange mb-3 sm:mb-4 text-center">
-                Commercial Validation
+                Project Delivery Summary
               </div>
               <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-6 sm:mb-8 text-center leading-tight">
-                Measurable Business Outcomes.
+                Delivered Transformation &amp; Outcomes.
               </h2>
 
               <div className="p-6 sm:p-10 md:p-12 rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#0b1022] to-[#040813] border border-white/10 text-center mb-10 sm:mb-14 shadow-2xl relative overflow-hidden">
@@ -722,7 +728,7 @@ export function CaseStudyDetail() {
                 </p>
                 <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold">
                   <CheckCircle2 className="w-3.5 h-3.5" />
-                  Verified Commercial Impact
+                  Verified Project Delivery
                 </div>
               </div>
 

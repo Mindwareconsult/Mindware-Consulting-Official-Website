@@ -942,7 +942,7 @@ function IndustriesFlagshipShowcase() {
 }
 
 function LatestWork() {
-  const featuredIds = ["temamost-construction", "solugans-construction", "juptree-automobile", "osines-group", "quanxi-limited", "harmostructs-engineering", "eclectic-seals", "crescon-projects", "bcale-associates", "spes-engineering", "princeway-electrical"];
+  const featuredIds = ["temamost-construction", "solugans-construction", "epifanio-global", "juptree-automobile", "osines-group", "quanxi-limited", "harmostructs-engineering", "eclectic-seals", "crescon-projects", "bcale-associates", "spes-engineering", "princeway-electrical"];
   const featured = featuredIds
     .map(id => PORTFOLIO.find(p => p.id === id))
     .filter((p): p is typeof PORTFOLIO[0] => Boolean(p));
@@ -1009,7 +1009,8 @@ function LatestWork() {
                   >
                     <img
                       src={project.image}
-                      alt={`Portfolio preview showing ${project.title} designed for ${project.client}`}
+                      alt={project.imageTitle || `Portfolio preview showing ${project.title} designed for ${project.client}`}
+                      title={project.imageTitle}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
